@@ -146,9 +146,10 @@ function bindSelect(id, key) {
 
 async function boot() {
   paramsToState();
-  const [manifest, index] = await Promise.all([
+  const [manifest, index, coverage] = await Promise.all([
     fetch(`${DATA}manifest.json`).then(response => response.json()),
-    fetch(`${DATA}results-index.json`).then(response => response.json())
+    fetch(`${DATA}results-index.json`).then(response => response.json()),
+    fetch(`${DATA}coverage.json`).then(response => response.json())
   ]);
   const chunks = await Promise.all(
     index.chunks.map(chunk => fetch(`${DATA}${chunk.file}`).then(response => response.json()))
@@ -189,6 +190,14 @@ async function boot() {
     setTimeout(() => $("#copy-view").textContent = "Copy filtered link", 1200);
   });
   $("#updated-at").textContent = `Catalog updated ${new Date(manifest.generated_at).toLocaleString()}.`;
+  const coverageSummary = coverage.summary || {};
+  const statuses = coverageSummary.by_status || {};
+  const excluded = (statuses.automatic_scene || 0)
+    + (statuses.noninteractive_scene || 0)
+    + (statuses.unreachable_first_load || 0);
+  $("#coverage-note").textContent =
+    `PS2/Xbox first-write coverage: ${(statuses.published || 0).toLocaleString()} reachable destination/address pairs classified`
+    + (excluded ? `; ${excluded.toLocaleString()} apparent cells excluded because they are automatic, noninteractive, or cannot be the first scene loaded from title.` : ".");
   render();
 }
 
