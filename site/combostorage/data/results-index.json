@@ -1,1 +1,1 @@
-{"total":639,"summary":{"total":639,"by_effect":{"crash":94,"freeze":44,"gameplay-corruption":20,"no-effect":453,"reward":1,"unresolved":27},"hidden_by_default":480,"scope":"verified_real_producer_results"},"chunks":[{"file":"results-01.json","rows":639}]}
+{"total":639,"summary":{"total":639,"by_effect":{"crash":94,"freeze":44,"gameplay-corruption":20,"no-effect":471,"reward":1,"unresolved":9},"hidden_by_default":480,"scope":"verified_real_producer_results"},"chunks":[{"file":"results-01.json","rows":639}]}
