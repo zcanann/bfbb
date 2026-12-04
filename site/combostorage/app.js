@@ -196,7 +196,7 @@ async function boot() {
     + (statuses.noninteractive_scene || 0)
     + (statuses.unreachable_first_load || 0);
   $("#coverage-note").textContent =
-    `PS2/Xbox first-write coverage: ${(statuses.published || 0).toLocaleString()} reachable destination/address pairs classified`
+    `First-write coverage: ${(statuses.published || 0).toLocaleString()} reachable destination/address pairs classified across all three versions`
     + (excluded ? `; ${excluded.toLocaleString()} apparent cells excluded because they are automatic, noninteractive, or cannot be the first scene loaded from title.` : ".");
   render();
 }
